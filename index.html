@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      background-color: #ffe6eb;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      color: #ff4d6d;
+      font-size: 24px;
+      margin-bottom: 25px;
+    }
+    button {
+      font-size: 18px;
+      padding: 15px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      width: 45%;
+    }
+    #yes { background-color: #ff4d6d; color: white; }
+    #no { background-color: #ccc; }
+    @media (max-width: 400px) {
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yes" onclick="growYes()">Yes 💘</button>
+    <button id="no" onclick="sayNo()">No 😐</button>
+  </div>
+
+  <script>
+    let yesScale = 1;
+
+    function growYes() {
+      yesScale += 0.15;
+      document.getElementById("yes").style.transform = `scale(${yesScale})`;
+
+      // When button is big enough, show the YAY screen
+      if (yesScale >= 2) {
+        document.body.innerHTML = `
+          <div style="text-align:center; padding: 20px;">
+            <h1 style="color:#ff4d6d; font-size: 28px;">YAY!!! 💕🥰</h1>
+            <p style="font-size: 20px;">You’re officially my Valentine ❤️</p>
+          </div>
+        `;
+      }
+    }
+
+    function sayNo() {
+      alert("Oh no! 💔 Maybe next time?");
+    }
+  </script>
+
+</body>
+</html>
